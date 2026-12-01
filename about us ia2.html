@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Page</title>
+    <link rel="icon" href="../Asset/pancakes.ico" type="image/x-icon">
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .total {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Invoice</h2>
+    <table id="invoiceTable">
+        <tr>
+            <th>Item Description</th>
+            <th>Price</th>
+        </tr>
+    </table>
+    <div class="total" id="totalAmount">Total: $0.00</div>
+
+    <button onclick="clearInvoice()">Clear Invoice</button>
+    <button onclick="window.location.href='index.html'">Back to Catalogue</button>
+
+    <script>
+        function loadInvoice() {
+            const invoiceItems = JSON.parse(localStorage.getItem('invoiceItems')) || [];
+            const invoiceTable = document.getElementById('invoiceTable');
+            const totalAmount = document.getElementById('totalAmount');
+
+            let total = 0;
+
+            invoiceItems.forEach(item => {
+                const row = invoiceTable.insertRow();
+                const cellName = row.insertCell(0);
+                const cellPrice = row.insertCell(1);
+
+                cellName.textContent = item.name;
+                cellPrice.textContent = `$${item.price}`;
+
+                total += item.price;
+            });
+
+            totalAmount.textContent = `Total: $${total.toFixed(2)}`;
+        }
+
+        function clearInvoice() {
+            localStorage.removeItem('invoiceItems');
+            window.location.reload(); // Refresh the page to reflect changes
+        }
+
+        // Load invoice items when the page is loaded
+        window.onload = loadInvoice;
+    </script>
+</body>
+</html>
