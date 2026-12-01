@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curated Catalogue</title>
+
+    <style>
+        body {
+            background-image: url(../Asset/pexels-karolina-grabowska-4705933.jpg);
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1{
+            font-family: 'Times New Roman', Times, serif;
+            color:darkred;
+            text-align:center;
+        }
+        .gallery {
+            display: flex; 
+            flex-wrap: wrap;
+            margin:right; 
+            max-width:2000px;
+            justify-content: flex-start;
+        }
+        figure {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            margin: 10px;
+            padding: 10px;
+            width:100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow: hidden;
+            transition: transform 0.2s;
+            position: relative;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+        figcaption {
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+        button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background-color: #4CAF50; /* Green */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049; /* Darker green */
+        }
+    </style>
+</head>
+<body>
+    <h1>Curated Catalogue</h1>
+    <div class="gallery">
+        <figure>
+            <img src="../Asset/fried breadfruit-tscm.jpg" alt="Fried Breadfruit">
+            <figcaption>Fried Breadfruit - $300</figcaption>
+            <button onclick="addToInvoice('Fried Breadfruit', 300)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/jamaican-festival-1-10-my forking life.webp" alt="Festival">
+            <figcaption>Festival - $450</figcaption>
+            <button onclick="addToInvoice('Festival', 600)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/Savory-Bacon-Scones wellplated.jpg" alt="Savory Bacon Scones">
+            <figcaption>Savory Bacon Scones - $720 for 3</figcaption>
+            <button onclick="addToInvoice('Savory Bacon Scones', 720)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/IMG_9151-e1441596538372-i heart recipes.jpg" alt="French Toast">
+            <figcaption>French Toast - $800</figcaption>
+            <button onclick="addToInvoice('French Toast', 800)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/banana-oatmeal-pancakes-www.thereciperebel.com-600-8-of-16.jpg" alt="Banana Oatmeal Pancakes">
+            <figcaption>Banana Oatmeal Pancakes - $750</figcaption>
+            <button onclick="addToInvoice('Banana Oatmeal Pancakes', 750)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/Bacon-and-Egg-Breakfast-Muffin-FINAL-recipetineats.webp" alt="Bacon and Egg Muffin">
+            <figcaption>Bacon and Egg Muffin - $750</figcaption>
+            <button onclick="addToInvoice('Bacon and Egg Muffin', 750)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/ham-and-cheese-croissants-1-1025x1536-therecipe critic.jpg" alt="Ham and Cheese Croissants">
+            <figcaption>Ham and Cheese Croissants - $750</figcaption>
+            <button onclick="addToInvoice('Ham and Cheese Croissants', 750)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/Perfectly-Easy-Homemade-Waffles_Square-1-500x500-stayathomechef.jpg" alt="Waffles">
+            <figcaption>Waffles - $750</figcaption>
+            <button onclick="addToInvoice('Waffles', 750)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/Easy-fried-chicken-and-waffles-recipe.jpg-imhungryforthat.webp" alt="Chicken Waffles">
+            <figcaption>Chicken Waffles - $750</figcaption>
+            <button onclick="addToInvoice('Chicken Waffles', 750)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/cornmeal-porridge-jerktavern.webp"alt="Cornmeal Porridge">
+           <figcaption>Cornmeal Porridge-$300</figcaption>
+           <button onclick="addToInvoice('Cornmeal Porridge',300)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/oatmeal-porridge.webp"alt="Oatmeal Porridge">
+           <figcaption>Oatmeal Porridge-$300</figcaption>
+           <button onclick="addToInvoice('OatmealPorridge',300)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/Simple-Jamaican-Saltfish-Fritters-Recipe-miss g.jpg"alt="Saltfish Fritters">
+           <figcaption>Saltfish Fritters</figcaption>
+           <button onclick="addToInvoice('Saltfish Fritters,300)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/jamaican-banana-fritters-9-my forking life.jpg"alt="Banana Fritters">
+           <figcaption>Banana Fritters-$300</figcaption>
+           <button onclick="addToInvoice('Banana Fritters',300)">Add to Invoice</button>
+        </figure>
+        <figure>
+            <img src="../Asset/plantain-porridge-pot-healthier steps.webp"alt="Plaintain Porridge">
+           <figcaption>Plaintain Porridge-$300</figcaption>
+           <button onclick="addToInvoice('Plaintain Porridge',300)">Add to Invoice</button>
+        </figure>   
+    </div>
+    <button onclick="viewInvoice()">View Invoice</button>
+
+    <script>
+        function addToInvoice(itemName, itemPrice) {
+            let invoiceItems = JSON.parse(localStorage.getItem('invoiceItems')) || [];
+            invoiceItems.push({ name: itemName, price: itemPrice });
+            localStorage.setItem('invoiceItems', JSON.stringify(invoiceItems));
+            alert(`${itemName} added to invoice!`);
+        }
+
+        function viewInvoice() {
+            window.location.href ="testinvoicepage.html"; // Redirects the user to the invoice page
+        }
+    </script>
+</body>
+</html>

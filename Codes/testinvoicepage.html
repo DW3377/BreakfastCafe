@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <style>
+        body {
+            background-image:url(../Asset/pexels-karolina-grabowska-4705933.jpg);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .invoice {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+        h2 {
+            text-align: center;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice">
+        <h2>Invoice</h2>
+        <ul id="invoiceItems"></ul>
+        <div class="total">Total: $<span id="totalAmount">0</span></div>
+        <button onclick="clearInvoice()">Clear Invoice</button>
+        <button onclick="window.location.href='test showcase.html'">Back to Catalog</button>
+    </div>
+
+    <script>
+        function loadInvoice() {
+            let invoiceItems = JSON.parse(localStorage.getItem('invoiceItems')) || [];
+            let total = 0;
+
+            const invoiceItemsList = document.getElementById('invoiceItems');
+            invoiceItems.forEach(item => {
+                const listItem = document.createElement('li');
+                listItem.textContent = `${item.name} - $${item.price}`;
+                invoiceItemsList.appendChild(listItem);
+                total += item.price;
+            });
+
+            document.getElementById('totalAmount').textContent = total;
+        }
+
+        function clearInvoice() {
+            localStorage.removeItem('invoiceItems');
+            window.location.reload(); // Reload the page to update the invoice display
+        }
+
+        window.onload = loadInvoice;
+    </script>
+</body>
+</html>
